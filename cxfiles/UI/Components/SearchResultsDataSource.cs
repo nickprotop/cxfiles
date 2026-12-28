@@ -63,6 +63,11 @@ public class SearchResultsDataSource : ITableDataSource
         _ => null
     };
 
+    // Below this a name says nothing. The table scrolls sideways instead of squeezing it further.
+    private const int MinTextWidth = 20;
+
+    public int? GetColumnMinWidth(int col) => col <= 1 ? MinTextWidth : null;
+
     public bool CanSort(int col) => false;
     public bool CanFilter => false;
 

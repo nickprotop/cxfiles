@@ -67,6 +67,11 @@ public class FileDataSource : ITableDataSource
         _ => null
     };
 
+    // Below this a name says nothing. The table scrolls sideways instead of squeezing it further.
+    private const int MinNameWidth = 20;
+
+    public int? GetColumnMinWidth(int col) => col == 0 ? MinNameWidth : null;
+
     public bool CanSort(int col) => true;
 
     public void Sort(int col, SortDirection dir)

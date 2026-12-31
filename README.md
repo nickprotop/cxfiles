@@ -68,6 +68,7 @@ cxfiles ./           # open at the current working directory
 | ⭐ **Favorites** | Pin folders with `Ctrl+D`; appear as a "Favorites" section at the top of the folder tree with a quick-access `⭐` dropdown button on the breadcrumb right-bar. Rename, remove (`Del` on a bookmark node), and session-persistent. Right-click "Add to Favorites" on any folder in tree or file list. Missing targets render dim with a click warning |
 | 🔍 **Filter & Sort** | Fuzzy filtering (`/`), click-to-sort columns, column resize |
 | 🔎 **Recursive Search** | `Ctrl+F` opens a per-tab search bar; results stream live as a background walker finds matches, dirs first, with a `Path` column. Cancellable, cross-filesystem aware (skips `/proc`, `/sys`, foreign mounts), 200k entry cap. Lazy metadata hydration keeps the walker fast on huge trees. `./` prefix forces non-recursive; `Esc` restores the previous listing |
+| 🎯 **Command Palette** | `Ctrl+K` finds any command by name, with your favorites; a leading `/` lists the folders in the current one. Commands that don't apply right now say why |
 | ❓ **Help & About** | `F1` opens a tabbed modal: categorized keyboard cheatsheet plus an About tab with figlet, environment info, and live home-volume usage |
 | 📊 **Operations Portal** | Live progress bars, per-file status, cancel buttons, dismiss completed (`Ctrl+P`) |
 | 🖱️ **Context Menus** | Right-click on files or tree folders for contextual actions; tree right-click highlights the target node and operates on the right-clicked item, not the selection |
@@ -116,6 +117,7 @@ cxfiles ./           # open at the current working directory
 | `Ctrl+X` | Cut |
 | `Ctrl+V` | Paste |
 | `Ctrl+B` | Clipboard portal |
+| `Ctrl+K` | Command palette |
 | `Ctrl+P` | Operations portal |
 | `Ctrl+H` | Toggle hidden files |
 | `Ctrl+D` | Add current folder to Favorites |

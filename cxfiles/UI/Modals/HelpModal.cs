@@ -131,6 +131,7 @@ public class HelpModal : ModalBase<bool>
         ("App", new[]
         {
             ("F1",          "This help"),
+            ("Ctrl+K",      "Command palette"),
             ("Ctrl+P",      "Operations portal"),
             ("Ctrl+B",      "Clipboard portal"),
             ("Ctrl+Q",      "Quit"),

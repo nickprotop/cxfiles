@@ -112,15 +112,8 @@ public partial class CXFilesApp
         // Status line
         _statusLine = new StatusLine();
         _statusLine.DetailToggled += ToggleDetailPanel;
-        _statusLine.HiddenToggled += () =>
-        {
-            _config.Config.ShowHiddenFiles = !_config.Config.ShowHiddenFiles;
-            foreach (var t in _tabs)
-                t.FileList.SetShowHidden(_config.Config.ShowHiddenFiles);
-            _folderTree.SetShowHidden(_config.Config.ShowHiddenFiles);
-            _config.Save();
-            UpdateStatusLine();
-        };
+        _statusLine.HiddenToggled += ToggleHiddenFiles;
+        _statusLine.PaletteClicked += OpenPalette;
         _statusLine.RefreshClicked += Refresh;
         _statusLine.OptionsClicked += () => _ = ShowOptionsAsync();
         _statusLine.OperationsClicked += ShowOperationsPortal;

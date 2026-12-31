@@ -16,6 +16,7 @@ public class StatusLine
     public event Action? ClipboardClicked;
     public event Action? RefreshClicked;
     public event Action? HelpClicked;
+    public event Action? PaletteClicked;
     public event Action? TerminalToggled;
     public event Action? TerminalDockToggled;
 
@@ -146,6 +147,11 @@ public class StatusLine
 
             _bar.AddRightText("[grey70]Options[/] [grey50]^O[/]",
                 () => OptionsClicked?.Invoke());
+
+            _bar.AddRightSeparator();
+
+            _bar.AddRightText("[cyan1]Commands[/] [grey50]^K[/]",
+                () => PaletteClicked?.Invoke());
 
             _bar.AddRightSeparator();
 

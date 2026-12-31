@@ -54,6 +54,8 @@ public partial class CXFilesApp
                 case ConsoleKey.V when ctrl:
                 case ConsoleKey.A when ctrl:
                     return; // prompt owns clipboard/select-all
+                case ConsoleKey.K when ctrl:
+                    return; // delete to the end of the line
             }
             // Escape and Ctrl+F still need to flow through to our handlers below
             // (Escape cancels the search; Ctrl+F is harmless re-focus).
@@ -77,6 +79,7 @@ public partial class CXFilesApp
                 case ConsoleKey.X when ctrl:
                 case ConsoleKey.V when ctrl:
                 case ConsoleKey.A when ctrl:
+                case ConsoleKey.K when ctrl:
                     return;
             }
         }
@@ -181,11 +184,12 @@ public partial class CXFilesApp
                 break;
 
             case ConsoleKey.H when ctrl: // Ctrl+H toggle hidden
-                _config.Config.ShowHiddenFiles = !_config.Config.ShowHiddenFiles;
-                foreach (var t in _tabs)
-                    t.FileList.SetShowHidden(_config.Config.ShowHiddenFiles);
-                _folderTree.SetShowHidden(_config.Config.ShowHiddenFiles);
-                _config.Save();
+                ToggleHiddenFiles();
+                e.Handled = true;
+                break;
+
+            case ConsoleKey.K when ctrl: // Ctrl+K command palette
+                OpenPalette();
                 e.Handled = true;
                 break;
 
@@ -265,6 +269,16 @@ public partial class CXFilesApp
                 e.Handled = true;
                 break;
         }
+    }
+
+    private void ToggleHiddenFiles()
+    {
+        _config.Config.ShowHiddenFiles = !_config.Config.ShowHiddenFiles;
+        foreach (var t in _tabs)
+            t.FileList.SetShowHidden(_config.Config.ShowHiddenFiles);
+        _folderTree.SetShowHidden(_config.Config.ShowHiddenFiles);
+        _config.Save();
+        UpdateStatusLine();
     }
 
     private async Task ShowOptionsAsync()

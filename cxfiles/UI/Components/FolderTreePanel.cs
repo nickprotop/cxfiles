@@ -15,6 +15,7 @@ public class FolderTreePanel
 
     private bool _showHidden;
     private bool _navigatingFromTree;
+    private bool _following;
     private TreeNode? _contextHighlightNode;
     private string? _contextHighlightOriginalText;
     private readonly HashSet<TreeNode> _bookmarkNodes = new();
@@ -44,7 +45,7 @@ public class FolderTreePanel
 
         _tree.SelectedNodeChanged += (_, e) =>
         {
-            if (e?.Node?.Tag is not string path || path == PlaceholderTag) return;
+            if (_following || e?.Node?.Tag is not string path || path == PlaceholderTag) return;
 
             if (_bookmarkNodes.Contains(e.Node) && !_fs.DirectoryExists(path))
             {
@@ -166,8 +167,13 @@ public class FolderTreePanel
             current = match;
         }
 
-        if (current != null)
-            _tree.SelectNode(current);
+        if (current == null) return;
+
+        // The tree follows the folder here. One it does not list (a hidden one, or beyond the first 500) selects its
+        // nearest parent, and that must not take the file list there.
+        _following = true;
+        try { _tree.SelectNode(current); }
+        finally { _following = false; }
     }
 
     public void RefreshNode(TreeNode? node = null)
